@@ -1,0 +1,44 @@
+{
+  "name": "deliveryhub-print-agent-app",
+  "version": "0.2.1",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.deliveryhub.printagent",
+    "productName": "DeliveryHub Print Agent",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**"
+    ],
+    "asarUnpack": [
+      "src/service/**"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "DeliveryHubPrintAgentSetup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": false,
+      "include": "build/installer.nsh"
+    }
+  }
+}

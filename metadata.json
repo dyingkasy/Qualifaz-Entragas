@@ -1,0 +1,5 @@
+{
+  "name": "DeliveryHub AI",
+  "description": "Um gerenciador central de delivery inteligente. Conecta iFood, Keeta e cardápio próprio, com KDS, gestão de motoboys e análise financeira impulsionada por IA.",
+  "requestFramePermissions": []
+}

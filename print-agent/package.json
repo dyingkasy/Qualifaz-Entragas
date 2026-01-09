@@ -1,0 +1,14 @@
+{
+  "name": "deliveryhub-print-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "agent.js",
+  "scripts": {
+    "start": "node agent.js",
+    "build:setup-exe": "pkg -t node18-win-x64 -o dist/DeliveryHubPrintAgentSetup.exe main.cjs"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1"
+  }
+}

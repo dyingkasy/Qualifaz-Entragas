@@ -1,0 +1,14 @@
+﻿<service>
+  <id>DeliveryHubPrintAgent</id>
+  <name>DeliveryHub Print Agent</name>
+  <description>DeliveryHub Print Agent (Windows spooler bridge)</description>
+  <workingdirectory>%BASE%</workingdirectory>
+  <executable>%BASE%\\DeliveryHubPrintAgentHost.exe</executable>
+  <arguments>--run</arguments>
+  <startmode>Automatic</startmode>
+  <logpath>%BASE%\\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>5</keepFiles>
+  </log>
+</service>

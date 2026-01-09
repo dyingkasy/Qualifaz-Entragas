@@ -1,0 +1,71 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: deliveryhub
+      POSTGRES_USER: deliveryhub
+      POSTGRES_PASSWORD: deliveryhub
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  api:
+    build:
+      context: ./server
+    restart: unless-stopped
+    environment:
+      PORT: 4000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: deliveryhub
+      DB_PASSWORD: deliveryhub
+      DB_NAME: deliveryhub
+      CORS_ORIGIN: "*"
+      API_TOKEN: "dh_Prod#2026!secure"
+      EXTERNAL_API_TOKEN_ENC_KEY: "aef885ce6ffe6e70f96c6371fcc1c48bfdd5e34d6edc2c7d714a377a9d48afba"
+    depends_on:
+      - db
+    ports:
+      - "4000:4000"
+
+  web:
+    build:
+      context: .
+      target: production
+      args:
+        VITE_API_URL: http://localhost:4000
+        VITE_API_TOKEN: "dh_Prod#2026!secure"
+        VITE_PRINT_AGENT_DOWNLOAD_URL: http://localhost:4000/downloads/DeliveryHubPrintAgentSetup.exe
+        VITE_GOOGLE_MAPS_API_KEY: "AIzaSyARKe1cZmfUkV0JQlHsxZqVIfozHxR7cFM"
+        VITE_GOOGLE_MAPS_LANGUAGE: "pt-BR"
+        VITE_GOOGLE_MAPS_REGION: "BR"
+        VITE_IFOOD_WIDGET_ID: "2bfa43d2-2499-426e-b4e0-ad31a9f78b50"
+        VITE_IFOOD_WIDGET_ENABLED: "false"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+  ifood:
+    build:
+      context: ./ifood-service
+    restart: unless-stopped
+    environment:
+      - IFOOD_CLIENT_ID=752d58d7-f929-44fc-b047-bced6b9171e9
+      - IFOOD_CLIENT_SECRET=apbqpdk04tru2n3c7x04y65eyncswfu0j35i130glj2g6ugf1vkkjl8h42cm8ul9b73r8alk2t9rnlkydom2vovaiyhb7f9cpz0
+      - IFOOD_BASE_URL=https://merchant-api.ifood.com.br
+      - DELIVERYHUB_API_URL=http://api:4000
+      - DELIVERYHUB_API_TOKEN=dh_Prod#2026!secure
+      - IFOOD_POLL_EXCLUDE_HEARTBEAT=false
+    expose:
+      - "5001"
+    depends_on:
+      - api
+
+volumes:
+  db-data:
